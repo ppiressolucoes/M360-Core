@@ -116,6 +116,7 @@ Ticker esportivo: responsabilidade do M360 Plus Editorial
 | M360 Core Plugin Publication Workflow | `docs/04-operations/M360_Core_Plugin_Publication_Workflow_v1.md` | Workflow de publicação, build ZIP e rollback |
 | Governança do Repositório | `docs/04-operations/M360_Repository_Governance_v1.md` | Fonte da verdade, branches, tags e manutenção |
 | Handoff do staging PEL | `docs/06-runbooks/M360_PEL_Staging_Start_Handoff.md` | Contexto, limites, primeira entrega e texto de abertura da nova tarefa |
+| Handoff de implantação editorial BOA | `docs/06-runbooks/M360_BOA_Core_Editorial_Deployment_Handoff.md` | Estado registrado, limites da homologação, plano e critérios de aceite do Boa Trilha |
 | M360 Newsletter — Runbook de Entrega Editorial | `docs/06-runbooks/M360_Newsletter_Editorial_Delivery_Runbook.md` | Operação diária do MailPoet, revisão, envio e pós-envio |
 | M360 Writer & Backfill Cutover | `docs/06-runbooks/M360_Writer_Backfill_Cutover_Runbook.md` | Operação e evidência homologada do writer, backfill e desativação do precursor |
 | M360 Portable Deployment | `docs/06-runbooks/M360_Portable_Deployment_Runbook.md` | Instalação segura, gates, piloto e rollback em outro portal |

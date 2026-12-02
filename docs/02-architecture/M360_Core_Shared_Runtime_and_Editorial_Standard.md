@@ -3,14 +3,18 @@
 ## Objetivo
 
 Este documento estabelece o M360 Core como fonte única de evolução técnica
-para o **Portal Energia Limpa (PEL)**, **Mengão 360** e futuras propriedades
-editoriais WordPress. A mesma base de código é portátil; cada portal fornece
-somente o seu Site Profile e as integrações explicitamente autorizadas.
+para o **Portal Energia Limpa (PEL)**, **Mengão 360**, **Boa Trilha** e futuras
+propriedades editoriais WordPress. O Core deve permear três ou mais domínios
+sem impactar nem regredir os ambientes existentes. A mesma base de código é
+portátil; cada portal fornece o seu contexto e as integrações explicitamente
+autorizadas.
 
 ## Princípios
 
-1. **Um Core, vários portais.** Módulos, contratos, shortcodes e correções de
-   segurança/evolução pertencem ao repositório `ppiressolucoes/M360-Core`.
+1. **Um Core, três ou mais domínios.** Módulos, contratos, shortcodes e
+   correções de segurança/evolução pertencem ao repositório
+   `ppiressolucoes/M360-Core`; adaptações específicas são mantidas no contexto
+   de cada portal.
 2. **Profile, não fork.** Nome, vertical, idiomas, cores e capacidades públicas
    são configurados no Site Profile. Não se mantém um fork por tema ou nicho.
 3. **Independência de tema.** O HTML e CSS do Core usam escopo `m360-*`; temas
@@ -22,15 +26,21 @@ somente o seu Site Profile e as integrações explicitamente autorizadas.
 
 ## Matriz operacional
 
-| Aspecto | Mengão 360 | Portal Energia Limpa |
-|---|---|---|
-| Vertical | esportes | clean-energy-publisher |
-| Idiomas | definidos pelo portal | pt-BR, en-US / Polylang |
-| Cor primária | definida pelo Site Profile | `#FF3D00` |
-| Cor secundária | definida pelo Site Profile | `#FC893C` |
-| Tema e templates | preservados | Cream Magazine + Elementor preservados |
-| Discovery | perfil próprio | dicionário externo PDO homologado |
-| Conteúdo | isolado | isolado |
+| Aspecto | Mengão 360 | Portal Energia Limpa | Boa Trilha |
+|---|---|---|---|
+| Vertical | esportes | clean-energy-publisher | aventura |
+| Idiomas | definidos pelo portal | pt-BR, en-US / Polylang | pt |
+| Cor primária | definida pelo Site Profile | `#FF3D00` | definida pelo portal |
+| Cor secundária | definida pelo Site Profile | `#FC893C` | definida pelo portal |
+| Tema e templates | preservados | Cream Magazine + Elementor preservados | definidos pelo portal |
+| Discovery | perfil próprio | dicionário externo PDO homologado | fluxos BOA |
+| Contexto editorial | perfil próprio | perfil próprio | domínio `AVENTURA`, consumidor `BOA` |
+| Conteúdo e operação | isolados | isolados | isolados |
+
+A matriz registra a intenção de operação multiportal; os fluxos de automação
+BOA têm homologação própria e não implicam por si só um Site Profile do plugin
+WordPress. A integração de cada capacidade deve ser validada no ambiente em
+que será operada.
 
 As cores não são constantes de módulo. Os componentes consomem os tokens
 `--m360-primary` e `--m360-secondary` produzidos pelo Site Profile.
