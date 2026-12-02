@@ -34,13 +34,15 @@ autorizadas.
 | Cor secundária | definida pelo Site Profile | `#FC893C` | definida pelo portal |
 | Tema e templates | preservados | Cream Magazine + Elementor preservados | definidos pelo portal |
 | Discovery | perfil próprio | dicionário externo PDO homologado | fluxos BOA |
-| Contexto editorial | perfil próprio | perfil próprio | domínio `AVENTURA`, consumidor `BOA` |
+| Contexto editorial | perfil próprio | perfil próprio | WordPress `boatrilha.com` (Core v0.7.4.0.96); domínio `AVENTURA`, consumidor `BOA` |
 | Conteúdo e operação | isolados | isolados | isolados |
 
-A matriz registra a intenção de operação multiportal; os fluxos de automação
-BOA têm homologação própria e não implicam por si só um Site Profile do plugin
-WordPress. A integração de cada capacidade deve ser validada no ambiente em
-que será operada.
+A matriz registra a intenção de operação multiportal. A integração WordPress
+e os fluxos de automação BOA são componentes distintos do mesmo ambiente: o
+Site Profile e as capacidades públicas do plugin são configurados no
+WordPress; mapeamentos, credenciais e auditoria editoriais permanecem nos
+serviços BOA correspondentes. Cada capacidade deve ser validada no ambiente
+em que será operada.
 
 As cores não são constantes de módulo. Os componentes consomem os tokens
 `--m360-primary` e `--m360-secondary` produzidos pelo Site Profile.

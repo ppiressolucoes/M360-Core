@@ -6,6 +6,47 @@
 
 **Princípio arquitetural:** o M360 Core deve operar em três ou mais domínios sem impactar nem regredir os ambientes existentes.
 
+## Pacote do plugin indicado
+
+O pacote instalável indicado para iniciar a acoplagem é o mesmo artefato
+canônico `v0.7.4.0.96` já aplicado em produção no Portal Energia Limpa e no
+Mengão 360:
+
+- Arquivo: `releases/v0.7.4.0.96/m360-core-v0.7.4.0.96.zip`
+- SHA-256: `735EF5848562C5286AF0466D1CD073D5EAE9B40A20B1160B29564F672D4A560D`
+- Conteúdo: plugin instalável com Site Profile, Home Editorial e componentes de
+  navegação. O pacote não inclui perfil, conteúdo, IDs de menus/widgets,
+  credenciais ou integrações da PEL.
+
+O artefato foi conferido quanto ao hash, cabeçalho de versão `0.7.4.0.96`,
+estrutura `m360-core/` e presença dos controladores de Home, Site Profile e
+navegação. Não gerar esse pacote a partir da árvore de trabalho local enquanto
+ela contiver alterações de desenvolvimento posteriores à versão 0.96.
+
+## Acoplagem no WordPress BOA
+
+1. Instalar primeiro em staging/ambiente de homologação BOA com backup e plano
+   de rollback; confirmar WordPress 6.0+ e PHP 8.0+.
+2. Instalar e ativar o ZIP. Em instalação limpa, conferir o runtime
+   `portable-safe` e manter desligados os gates públicos durante a configuração.
+3. Configurar um Site Profile próprio para Boa Trilha (`site_key` BOA, nome,
+   vertical, locale e identidade visual), sem importar perfil da PEL ou do
+   Mengão 360.
+4. Cadastrar os widgets editoriais BOA com taxonomias e IDs WordPress reais;
+   escolher no Site Profile os IDs de widget e menu existentes para o locale
+   `pt-BR`. Não habilitar a Home enquanto esses IDs não forem validados.
+5. Inserir e revisar os shortcodes/componentes M360 em página de homologação
+   para navegação e layouts internos. Preservar tema, templates e rotas atuais
+   até o aceite visual e funcional.
+6. Validar desktop/mobile, links, taxonomias, idioma, cache, logs e páginas
+   internas. Ativar a Home do Core somente após autorização de cutover; guardar
+   rollback para retornar o ownership ao tema/Elementor.
+
+A instalação do plugin não instala automaticamente a Home do BOA: a ativação
+é uma etapa posterior, com perfil, widgets, menus, conteúdo e aceite próprios.
+As configurações do Core no WordPress e as conexões dos fluxos n8n BOA são
+acopladas operacionalmente, mas configuradas e auditadas separadamente.
+
 ## Objetivo
 
 Consolidar a implantação do Core Editorial M360 no ambiente BOA, revisar suas
