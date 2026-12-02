@@ -84,6 +84,48 @@ módulo; ativar o módulo e assumir a Home são decisões distintas.
 As configurações do Core no WordPress e as conexões dos fluxos n8n BOA são
 acopladas operacionalmente, mas configuradas e auditadas separadamente.
 
+## Reaproveitamento de templates Elementor
+
+É possível reduzir retrabalho exportando os site parts homologados do
+Theme Builder — Header, Footer, Single Post, Search Results e Archive — como
+JSON por template, ou como um Website Template Kit `.zip`. A documentação do
+Elementor descreve exportação/importação de templates do Theme Builder e de
+kits com seleção granular de componentes:
+
+- [Exportar/importar partes do Theme Builder](https://elementor.com/help/the-elementor-theme-builder/)
+- [Exportar/importar Website Template Kits](https://elementor.com/help/import-and-export-elementor-website-templates/)
+- [Definir condições de exibição](https://elementor.com/help/conditions/)
+
+Procedimento proposto para BOA:
+
+1. Definir a instalação M360 de origem e inventariar dependências, versão do
+   Elementor/Elementor Pro, tema, plugins, fontes globais e shortcodes usados
+   por cada template.
+2. Exportar os templates individualmente ou criar um kit com **Templates**
+   selecionado. Não incluir conteúdo da PEL/Mengão, nem aplicar **Settings &
+   Configurations** sem revisar global colors/fonts e estilos; a paleta BOA
+   registrada no Site Profile é própria.
+3. Confirmar Elementor Pro/licença no destino para os recursos Pro do Theme
+   Builder. A documentação do Elementor informa que templates Pro importados
+   em uma instalação somente Core podem ficar bloqueados/inativos.
+4. Importar em staging ou com condições desativadas, conferir prévia e adaptar
+   logo, menus, URLs, imagens, fontes, condições, campos dinâmicos e widgets
+   específicos do ambiente.
+5. Verificar shortcodes M360 em cada template. O BOA está com
+   `editorial-layout-home` inativo; não presumir que blocos editoriais renderizem
+   até habilitar e homologar o módulo. A ativação local observada pode iniciar
+   em `hybrid`, portanto validar em staging após inventariar shortcodes
+   existentes.
+6. Publicar um site part por vez e conferir suas condições de exibição para
+   evitar duplicação ou substituição inesperada do Header/Footer do tema.
+7. Para a Home, decidir um único owner (página/Theme Builder ou Home do M360
+   Core). Não habilitar o takeover da Home no Site Profile enquanto os widgets
+   BOA não estiverem cadastrados e aprovados.
+
+O exporte e a adaptação dos templates ainda não foram executados: nenhum JSON
+ou kit foi recebido neste workspace e as telas BOA não identificam as versões
+do Elementor/Elementor Pro nem a licença ativa.
+
 ## Objetivo
 
 Consolidar a implantação do Core Editorial M360 no ambiente BOA, revisar suas
