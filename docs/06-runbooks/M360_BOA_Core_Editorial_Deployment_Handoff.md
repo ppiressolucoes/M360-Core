@@ -6,11 +6,10 @@
 
 **Princípio arquitetural:** o M360 Core deve operar em três ou mais domínios sem impactar nem regredir os ambientes existentes.
 
-## Pacote do plugin indicado
+## Pacote e versão instalada
 
-O pacote instalável indicado para iniciar a acoplagem é o mesmo artefato
-canônico `v0.7.4.0.96` já aplicado em produção no Portal Energia Limpa e no
-Mengão 360:
+O pacote canônico `v0.7.4.0.96` foi inicialmente indicado por já estar em
+produção no Portal Energia Limpa e no Mengão 360:
 
 - Arquivo: `releases/v0.7.4.0.96/m360-core-v0.7.4.0.96.zip`
 - SHA-256: `735EF5848562C5286AF0466D1CD073D5EAE9B40A20B1160B29564F672D4A560D`
@@ -18,32 +17,70 @@ Mengão 360:
   navegação. O pacote não inclui perfil, conteúdo, IDs de menus/widgets,
   credenciais ou integrações da PEL.
 
-O artefato foi conferido quanto ao hash, cabeçalho de versão `0.7.4.0.96`,
+Esse artefato foi conferido quanto ao hash, cabeçalho de versão `0.7.4.0.96`,
 estrutura `m360-core/` e presença dos controladores de Home, Site Profile e
-navegação. Não gerar esse pacote a partir da árvore de trabalho local enquanto
-ela contiver alterações de desenvolvimento posteriores à versão 0.96.
+navegação. Porém, as telas recebidas em 2026-12-02 mostram o WordPress BOA
+executando **M360 Core `0.7.4.0.97`**. O ZIP 0.96 não identifica o binário
+instalado no BOA; registrar o artefato, hash e revisão de origem exatos da
+0.97 antes de nova distribuição. A cópia 0.96 neste workspace é somente a
+referência canônica anterior.
+
+## Estado observado no WordPress BOA — 2026-12-02
+
+Fonte: telas de diagnóstico e Site Profile fornecidas pelo usuário.
+
+- Ambiente: WordPress `7.1.5`, PHP `8.3.37`, Core `0.7.4.0.97`.
+- Runtime: `portable-safe`, origem `fresh-installation-no-evidence`; não há
+  evidências históricas nem precursores Home Editorial / Semantic Relations.
+- Dependências: Polylang e MailPoet não detectados.
+- Módulos: `publisher-foundation` ativo e saudável; `editorial-layout-home`
+  e `content-discovery-seo` inativos/desabilitados.
+- Site Profile: `site_key=boatrilhacom`, nome `Boa Trilha`, vertical
+  `publisher`, locale padrão e suportado `pt-BR`; paleta própria preenchida.
+- Preloader desativado; Home do Core não assumida; gates de capacidades
+  públicas desmarcados.
+- Há IDs digitados no campo da Home, mas o diagnóstico informa que nenhum
+  widget `pt-BR` está cadastrado. Esses valores ainda não são IDs validados.
+
+O estado atual é seguro: instalar o Core não transferiu ownership da Home nem
+ativou os gates públicos mostrados. O cadastro **M360 Core → Editorial** é
+registrado pelo painel da plataforma mesmo com o módulo editorial inativo;
+portanto, o próximo passo é criar ali os widgets BOA com taxonomias e IDs reais
+e só depois selecionar IDs existentes no Site Profile.
+
+Não ativar ainda **Editorial Layout & Home** diretamente em produção. No código
+0.7.4.0.97 conferido localmente, uma ativação sem configuração anterior cria o
+modo `hybrid`; esse modo registra shortcodes públicos e, sem precursor
+detectado, permite ao Core assumir shortcodes legados. Antes de ligar o módulo,
+inventariar páginas e shortcodes existentes e preparar preview isolado. A opção
+**Assumir a página inicial deste idioma** deve continuar desmarcada até
+homologação e aceite. `Content Discovery & SEO` é independente e permanece
+desligado enquanto seu fluxo não for homologado.
 
 ## Acoplagem no WordPress BOA
 
-1. Instalar primeiro em staging/ambiente de homologação BOA com backup e plano
-   de rollback; confirmar WordPress 6.0+ e PHP 8.0+.
-2. Instalar e ativar o ZIP. Em instalação limpa, conferir o runtime
-   `portable-safe` e manter desligados os gates públicos durante a configuração.
+1. Preservar o runtime `portable-safe` atualmente observado e guardar o ZIP e
+   hash da versão efetivamente instalada para rollback/reprodução.
+2. Antes de ativar módulos, inventariar páginas e shortcodes legados no BOA;
+   o estado `hybrid` pode registrar fallbacks públicos quando o módulo ligar.
 3. Configurar um Site Profile próprio para Boa Trilha (`site_key` BOA, nome,
    vertical, locale e identidade visual), sem importar perfil da PEL ou do
    Mengão 360.
-4. Cadastrar os widgets editoriais BOA com taxonomias e IDs WordPress reais;
-   escolher no Site Profile os IDs de widget e menu existentes para o locale
-   `pt-BR`. Não habilitar a Home enquanto esses IDs não forem validados.
-5. Inserir e revisar os shortcodes/componentes M360 em página de homologação
-   para navegação e layouts internos. Preservar tema, templates e rotas atuais
-   até o aceite visual e funcional.
+4. Criar primeiro os widgets pela tela administrativa **M360 Core → Editorial**
+   (disponível com o módulo inativo), usando taxonomias e IDs WordPress reais;
+   selecionar no Site Profile apenas IDs de widget e menu existentes para
+   `pt-BR`.
+5. Em staging ou página isolada, ativar o módulo conforme plano de preview e
+   inserir/revisar os shortcodes/componentes M360 para Home, navegação e layouts
+   internos. Preservar tema, templates e rotas atuais durante a validação.
 6. Validar desktop/mobile, links, taxonomias, idioma, cache, logs e páginas
    internas. Ativar a Home do Core somente após autorização de cutover; guardar
    rollback para retornar o ownership ao tema/Elementor.
 
 A instalação do plugin não instala automaticamente a Home do BOA: a ativação
-é uma etapa posterior, com perfil, widgets, menus, conteúdo e aceite próprios.
+da Home gerenciada é uma etapa posterior, com perfil, widgets, menus, conteúdo
+e aceite próprios. O cadastro de widgets pode ser feito antes de ativar o
+módulo; ativar o módulo e assumir a Home são decisões distintas.
 As configurações do Core no WordPress e as conexões dos fluxos n8n BOA são
 acopladas operacionalmente, mas configuradas e auditadas separadamente.
 
