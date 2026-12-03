@@ -42,20 +42,77 @@ Fonte: telas de diagnóstico e Site Profile fornecidas pelo usuário.
 - Há IDs digitados no campo da Home, mas o diagnóstico informa que nenhum
   widget `pt-BR` está cadastrado. Esses valores ainda não são IDs validados.
 
-O estado atual é seguro: instalar o Core não transferiu ownership da Home nem
-ativou os gates públicos mostrados. O cadastro **M360 Core → Editorial** é
-registrado pelo painel da plataforma mesmo com o módulo editorial inativo;
-portanto, o próximo passo é criar ali os widgets BOA com taxonomias e IDs reais
-e só depois selecionar IDs existentes no Site Profile.
+O estado inicial era seguro: instalar o Core não transferiu ownership da Home
+nem ativou os gates públicos mostrados. O cadastro **M360 Core → Editorial** é
+registrado pelo painel da plataforma mesmo com o módulo editorial inativo; é
+ali que devem ser criados widgets BOA com taxonomias e IDs reais antes de
+selecioná-los no Site Profile.
 
-Não ativar ainda **Editorial Layout & Home** diretamente em produção. No código
-0.7.4.0.97 conferido localmente, uma ativação sem configuração anterior cria o
-modo `hybrid`; esse modo registra shortcodes públicos e, sem precursor
-detectado, permite ao Core assumir shortcodes legados. Antes de ligar o módulo,
-inventariar páginas e shortcodes existentes e preparar preview isolado. A opção
-**Assumir a página inicial deste idioma** deve continuar desmarcada até
-homologação e aceite. `Content Discovery & SEO` é independente e permanece
-desligado enquanto seu fluxo não for homologado.
+**Atualização do piloto — 2026-12-03:** após autorização do responsável, o
+módulo **Editorial Layout & Home** foi ativado no BOA em produção e o usuário
+confirmou que o bloco ticker renderizou. Esse resultado valida que o shortcode
+editorial dependia do módulo. Manter **Assumir a página inicial deste idioma**
+desmarcado enquanto widgets, menu e composição da Home não forem homologados;
+`Content Discovery & SEO` segue independente e desligado.
+
+No código 0.7.4.0.97 conferido localmente, uma ativação sem configuração
+anterior pode inicializar o modo `hybrid`; esse modo registra shortcodes
+públicos e, sem precursor detectado, permite ao Core assumir shortcodes
+legados. Como o módulo já está ativo, revisar páginas que usem
+`m360_news_ticker`, `m360_news_hero` ou `m360_news_section` e confirmar o modo
+efetivo antes de expandir o uso editorial.
+
+## Diagnóstico de shortcodes no Elementor — 2026-12-03
+
+A captura do Elementor mostra o widget exibindo literalmente
+`[m360_editorial_ticker lang="pt" ...]`. Isso indica que o shortcode não está
+registrado nessa renderização. O shortcode `m360_editorial_ticker` não está na
+lista geral enviada; ele pertence ao módulo **Editorial Layout & Home**. No
+último diagnóstico de módulos BOA recebido, `editorial-layout-home` estava
+inativo. Essa é a causa mais provável do texto bruto e não indica, por si só,
+defeito no widget Shortcode do Elementor.
+
+No código local identificado como `0.7.4.0.97`, os shortcodes gerais abaixo
+são registrados pelo Core no `init`, independentemente de
+`editorial-layout-home`:
+
+| Shortcode | Regra de renderização/validação |
+|---|---|
+| `[m360_main_navigation]` | Registrado; requer menu BOA existente. A seleção automática procura nomes/aliases conhecidos; prefira passar o menu BOA explicitamente se retornar vazio. |
+| `[m360_section_navigation]` | Registrado; pode usar navegação institucional, menu compatível ou categorias do post atual; fora desses contextos pode retornar vazio. |
+| `[m360_breadcrumb]` | Registrado; a hierarquia depende do contexto de página, post ou arquivo. |
+| `[m360_search_results]` | Registrado; retorna vazio fora de uma consulta de busca. Colocar no template Search Results. |
+| `[m360_search_form variant="compact" show_intro="false"]` | Registrado e apropriado para testar um shortcode geral em página de prévia. |
+| `[m360_archive_results]` | Registrado; só renderiza em busca, categoria, tag, autor ou arquivo por data. |
+| `[m360_latest_news]` e variantes `list`/`sidebar` | Registrados; precisam de posts publicados compatíveis com locale e filtros. Não dependem do módulo Editorial. |
+| `[m360_post_info]` | Registrado; precisa do contexto de um post padrão (ou `id` válido); em uma página/Home genérica retorna vazio. |
+| `[m360_header_orchestrator]` | Registrado; tenta anúncio elegível, depois AdSense e usa busca como fallback padrão. |
+| `[m360_tag_cloud]`, `[m360_categories]`, `[m360_archives]` | Registrados; dependem de tags, categorias e arquivos com dados correspondentes. O filtro `include` aceita nomes ou slugs da taxonomia BOA. |
+
+Já `[m360_editorial_ticker]`, `[m360_editorial_hero]`,
+`[m360_editorial_section]`, `[m360_editorial_newsroom]`, `[m360_newsroom]` e
+`[m360_editorial_widget]` são registrados apenas quando o módulo Editorial
+está habilitado e seu modo não é `off`/`shadow`. Um widget editorial salvo
+também é necessário para `[m360_editorial_widget id="..."]` e para a Home do
+Core; não é necessário para o ticker simples.
+
+### Próximas validações
+
+1. Manter o takeover da Home desmarcado e `Content Discovery & SEO` desligado.
+2. Em uma página de validação, testar
+   `[m360_search_form variant="compact" show_intro="false"]` para confirmar
+   também o bootstrap geral de shortcodes no Elementor.
+3. Revisar usos existentes de `m360_news_ticker`, `m360_news_hero` e
+   `m360_news_section`, pois o modo `hybrid` pode registrar fallbacks legados.
+4. Se o ticker ficar vazio em outro bloco, conferir posts publicados, locale
+   `pt-BR` e filtros; se aparecer como texto literal, verificar módulo ativo e
+   modo diferente de `off`/`shadow`.
+5. Cadastrar widgets editoriais BOA antes de usar IDs na Home; deixar o
+   takeover desativado até validar IDs, menu e composição.
+
+O diagnóstico inicial foi baseado no código e nas telas fornecidas. A ativação
+do módulo e a renderização do ticker foram confirmadas pelo usuário; não houve
+inspeção independente ao vivo das opções no banco BOA.
 
 ## Acoplagem no WordPress BOA
 
