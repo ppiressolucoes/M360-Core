@@ -217,6 +217,25 @@ usuário; leitura do código local `0.7.4.0.97`.
    de busca e arquivos marcadas devem continuar assumidas pelo Core; elas não
    habilitam nem desabilitam o template Single Post do Elementor.
 
+## Paleta do breadcrumb e do preloader — 2026-12-04
+
+O usuário confirmou que o breadcrumb `[m360_breadcrumb]` e os pontos do
+preloader continuam vermelhos mesmo com a paleta BOA configurada. A leitura do
+código encontrou cores fixas em `m360-navigation-components.css` e
+`m360-preloader.css`; os seletores ignoravam `--m360-primary`/`--m360-secondary`
+publicados pelo Site Profile. O tom vermelho, portanto, era definido pelo CSS
+do próprio Core, e não prova por si só que dados/configurações da PEL foram
+copiados para o BOA.
+
+A correção local troca os acentos fixos por tokens do Site Profile para links,
+separadores e estado de foco do breadcrumb, usa a cor primária no preloader e
+faz o fundo/borda do item atual derivarem da cor primária. Os handles de CSS
+passam a depender do stylesheet da paleta para garantir a ordem dos tokens.
+Essa alteração está no código-fonte; ela ainda precisa entrar em um pacote do
+plugin instalado no BOA e ser validada no navegador após limpar os caches. O
+título vermelho visto na captura pertence ao estilo do template/Elementor e
+deve ser revisado separadamente.
+
 ## Objetivo
 
 Consolidar a implantação do Core Editorial M360 no ambiente BOA, revisar suas
