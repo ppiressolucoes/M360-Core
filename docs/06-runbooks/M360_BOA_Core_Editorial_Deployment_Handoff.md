@@ -168,11 +168,10 @@ Procedimento proposto para BOA:
 4. Importar em staging ou com condições desativadas, conferir prévia e adaptar
    logo, menus, URLs, imagens, fontes, condições, campos dinâmicos e widgets
    específicos do ambiente.
-5. Verificar shortcodes M360 em cada template. O BOA está com
-   `editorial-layout-home` inativo; não presumir que blocos editoriais renderizem
-   até habilitar e homologar o módulo. A ativação local observada pode iniciar
-   em `hybrid`, portanto validar em staging após inventariar shortcodes
-   existentes.
+5. Verificar shortcodes M360 em cada template. No BOA, o usuário ativou
+   `editorial-layout-home` em 2026-12-03 e confirmou que o ticker renderizou.
+   A ativação pode inicializar `hybrid`; revisar usos de shortcodes legados
+   antes de expandir a publicação.
 6. Publicar um site part por vez e conferir suas condições de exibição para
    evitar duplicação ou substituição inesperada do Header/Footer do tema.
 7. Para a Home, decidir um único owner (página/Theme Builder ou Home do M360
@@ -182,6 +181,41 @@ Procedimento proposto para BOA:
 O exporte e a adaptação dos templates ainda não foram executados: nenhum JSON
 ou kit foi recebido neste workspace e as telas BOA não identificam as versões
 do Elementor/Elementor Pro nem a licença ativa.
+
+## Aplicação do Single Post no BOA — 2026-12-04
+
+Fonte: capturas recentes do Theme Builder e Site Profile fornecidas pelo
+usuário; leitura do código local `0.7.4.0.97`.
+
+- O Theme Builder lista `M360 Post Individual pt...`, mas mostra
+  **Instances: No instances**. O template existe e tem prévia, porém não tem
+  condição de exibição associada; por isso não atende posts públicos e o tema
+  continua entregando seu template nativo.
+- As capacidades `public_views`, `search_view`, `author_view`,
+  `category_view`, `tag_view` e `date_view` do Core gerenciam busca e arquivos.
+  Não existe capacidade de takeover de Single Post no Site Profile nem filtro
+  `single_template` no bootstrap do Core 0.7.4.0.97. O single criado no Theme
+  Builder é atribuído pelo próprio Elementor.
+- Na captura, o grupo de busca/arquivos e as capacidades individuais aparecem
+  marcados. Isso pode transferir busca, autor, categoria, tag e data para os
+  renderizadores do Core; é independente do Single Post e deve ser validado
+  como cutover separado.
+
+### Atribuição e validação
+
+1. Em **Elementor → Theme Builder → Single Post**, abra **Edit Conditions** no
+   template `M360 Post Individual pt...`.
+2. Adicione a condição **Include → Singular → Posts → All** (ou restrinja a um
+   post/categoria para o piloto) e salve/publice o template. Confirme que a
+   lista deixa de mostrar **No instances**.
+3. Abra em janela anônima a URL de um post padrão publicado. Se continuar no
+   tema nativo, confira nas configurações do post que o layout/template é
+   **Default** (Single Post não se aplica a posts com Canvas/Full Width), limpe
+   caches de página/CDN e regenere os arquivos CSS do Elementor; depois confira
+   novamente a condição e o estado publicado.
+4. Mantenha a Home do Core desmarcada. Decida separadamente se as capacidades
+   de busca e arquivos marcadas devem continuar assumidas pelo Core; elas não
+   habilitam nem desabilitam o template Single Post do Elementor.
 
 ## Objetivo
 
