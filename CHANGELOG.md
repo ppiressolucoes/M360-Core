@@ -1,3 +1,11 @@
+## [v0.7.4.0.98] — Paleta de navegação por Site Profile
+
+- Faz o breadcrumb e seus estados visuais usarem os tokens de cor do Site Profile.
+- Faz os pontos do preloader usarem a cor primária do portal.
+- Faz `m360_footer_menu` resolver as cores primária/secundária a partir do Site Profile e usar a secundária como acento padrão.
+- Mantém atributos explícitos de cor no shortcode do Footer como sobrescritas compatíveis.
+- Pacote candidato preparado para atualizar o BOA; instalação e validação no WordPress ainda pendentes.
+
 ## [v0.7.4.0.96] — Informações de leitura
 
 - Adiciona contagem de palavras e tempo estimado ao shortcode `[m360_post_info]`, com rótulos em português e inglês.

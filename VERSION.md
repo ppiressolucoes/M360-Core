@@ -1,12 +1,20 @@
 # M360 Core Version Manifest
 
-## Candidata consolidada
+## Pacote candidato para atualização BOA
 
 ```text
-0.7.4.0.96
+0.7.4.0.98
 ```
 
-## Estado operacional
+## Estado da candidata
+
+- Base de atualização: M360 Core `0.7.4.0.97`, identificada no BOA e conferida contra o ZIP local correspondente.
+- Alinha breadcrumb, preloader e menu de Footer à paleta do Site Profile; o `m360_footer_menu` usa a cor secundária como acento padrão.
+- Versão do cabeçalho do plugin e constante `M360_CORE_VERSION` atualizadas para `0.7.4.0.98` para invalidar caches de assets.
+- ZIP candidato e SHA-256 `9B44119AB229CB46BBCAA91C1F6869CE23EEACF887D48D0D7416200CE713EA04` registrados em `releases/v0.7.4.0.98/`.
+- A candidata ainda aguarda instalação/validação visual no WordPress BOA; não é uma release homologada.
+
+## Histórico operacional
 
 - Versão 0.7.4.0.96 aplicada e homologada no PEL e no Mengão 360, conforme informado pelo usuário.
 - O shortcode `[m360_post_info]` apresenta palavras e tempo estimado; `date_format` controla a data apenas no componente.

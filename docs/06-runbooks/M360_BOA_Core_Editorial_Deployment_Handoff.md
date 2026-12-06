@@ -19,11 +19,18 @@ produção no Portal Energia Limpa e no Mengão 360:
 
 Esse artefato foi conferido quanto ao hash, cabeçalho de versão `0.7.4.0.96`,
 estrutura `m360-core/` e presença dos controladores de Home, Site Profile e
-navegação. Porém, as telas recebidas em 2026-12-02 mostram o WordPress BOA
-executando **M360 Core `0.7.4.0.97`**. O ZIP 0.96 não identifica o binário
-instalado no BOA; registrar o artefato, hash e revisão de origem exatos da
-0.97 antes de nova distribuição. A cópia 0.96 neste workspace é somente a
-referência canônica anterior.
+navegação. As telas recebidas em 2026-12-02 mostram o WordPress BOA executando
+**M360 Core `0.7.4.0.97`**. Foi encontrado o ZIP local
+`outputs/m360-core-v0.7.4.0.97/m360-core-v0.7.4.0.97.zip`, SHA-256
+`E420EBD69C53506AA916A047376E137DA987BA3C9D5C4975927DAA2B8B35F3E1`; a
+revisão de origem desse artefato `.97` não está identificada. A cópia `.96`
+neste workspace é somente a referência canônica anterior.
+
+Pacote candidato para atualizar o BOA: `releases/v0.7.4.0.98/m360-core-v0.7.4.0.98.zip`.
+SHA-256: `9B44119AB229CB46BBCAA91C1F6869CE23EEACF887D48D0D7416200CE713EA04`.
+O pacote foi gerado a partir da base `.97` existente, com as seis alterações de
+paleta registradas neste handoff e os identificadores do plugin em `.98`. Ele
+aguarda instalação e validação visual no WordPress BOA.
 
 ## Estado observado no WordPress BOA — 2026-12-02
 
@@ -227,14 +234,12 @@ publicados pelo Site Profile. O tom vermelho, portanto, era definido pelo CSS
 do próprio Core, e não prova por si só que dados/configurações da PEL foram
 copiados para o BOA.
 
-A correção local troca os acentos fixos por tokens do Site Profile para links,
-separadores e estado de foco do breadcrumb, usa a cor primária no preloader e
-faz o fundo/borda do item atual derivarem da cor primária. Os handles de CSS
-passam a depender do stylesheet da paleta para garantir a ordem dos tokens.
-Essa alteração está no código-fonte; ela ainda precisa entrar em um pacote do
-plugin instalado no BOA e ser validada no navegador após limpar os caches. O
-título vermelho visto na captura pertence ao estilo do template/Elementor e
-deve ser revisado separadamente.
+A candidata `0.7.4.0.98` troca os acentos fixos por tokens do Site Profile para
+links, separadores e estado de foco do breadcrumb, usa a cor primária no
+preloader e faz o fundo/borda do item atual derivarem da cor primária. Os
+handles de CSS dependem do stylesheet da paleta para garantir a ordem dos
+tokens. O título vermelho visto na captura pertence ao estilo do
+template/Elementor e deve ser revisado separadamente.
 
 **Atualização do menu do Footer — 2026-12-06:** o usuário reportou o sublinhado
 vermelho no `m360_footer_menu`. A causa está nos defaults do shortcode
@@ -242,8 +247,8 @@ vermelho no `m360_footer_menu`. A causa está nos defaults do shortcode
 para sublinhado/hover, sem ler a paleta do Site Profile. A correção local agora
 busca primária/secundária no perfil e usa a cor secundária como acento padrão
 do componente; atributos explícitos de cor no shortcode continuam podendo
-substituir os defaults. A correção também aguarda inclusão no próximo pacote e
-validação após atualizar o plugin/cache BOA.
+substituir os defaults. A correção está incluída no pacote candidato
+`0.7.4.0.98`; falta instalar/validar no BOA e limpar os caches.
 
 ## Objetivo
 
