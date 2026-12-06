@@ -236,6 +236,15 @@ plugin instalado no BOA e ser validada no navegador após limpar os caches. O
 título vermelho visto na captura pertence ao estilo do template/Elementor e
 deve ser revisado separadamente.
 
+**Atualização do menu do Footer — 2026-12-06:** o usuário reportou o sublinhado
+vermelho no `m360_footer_menu`. A causa está nos defaults do shortcode
+(`primary=#d71920`, `secondary=#b81218`) e no CSS, que usava o token primário
+para sublinhado/hover, sem ler a paleta do Site Profile. A correção local agora
+busca primária/secundária no perfil e usa a cor secundária como acento padrão
+do componente; atributos explícitos de cor no shortcode continuam podendo
+substituir os defaults. A correção também aguarda inclusão no próximo pacote e
+validação após atualizar o plugin/cache BOA.
+
 ## Objetivo
 
 Consolidar a implantação do Core Editorial M360 no ambiente BOA, revisar suas
