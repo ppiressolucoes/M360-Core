@@ -1,6 +1,6 @@
 # M360 Core v0.7.4.0.98 — pacote candidato para Boa Trilha
 
-**Status:** candidato para atualização no BOA; ainda não homologado em WordPress.
+**Status:** instalado e validado parcialmente no BOA pelo usuário em 2026-12-07; TAGs do Footer ainda não usam a cor secundária.
 
 ## Base e escopo
 
@@ -26,9 +26,9 @@
 
 ## Validação pendente
 
-- Build local concluído com `scripts/build-plugin-package.ps1 -Version 0.7.4.0.98`; entry point, caminhos ZIP e versões do header/constante foram conferidos.
-- Instalação e validação visual no BOA, incluindo breadcrumb, pontos do preloader, Footer e single post.
-- Limpeza do cache WordPress/CDN e regeneração do CSS do Elementor se necessário.
+- O usuário confirmou a instalação/validação da `.98`; a captura mostrou que o `m360_tag_cloud` ainda exibe acentos vermelhos no Footer.
+- A correção do tag cloud foi preparada na candidata `0.7.4.0.99`.
+- Homologação da `.98` permanece incompleta; usar o pacote `.99` para validar tags, breadcrumb, preloader, Footer e single post.
 
 O pacote é candidato de atualização solicitado para o ambiente BOA. A release
 oficial e a homologação dependem do resultado da instalação e da conferência

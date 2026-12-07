@@ -1,3 +1,10 @@
+## [v0.7.4.0.99] — Tag cloud do Footer por Site Profile
+
+- Faz `m360_tag_cloud` resolver as cores primária/secundária a partir do Site Profile quando não há cores explícitas.
+- Usa a cor secundária nos detalhes dos chips, incluindo borda, título e interação hover/foco em superfícies claras e escuras.
+- Preserva cores explícitas nos atributos `primary` e `secondary`.
+- Corrige a validação BOA da versão 0.7.4.0.98; pacote .99 aguarda nova conferência visual.
+
 ## [v0.7.4.0.98] — Paleta de navegação por Site Profile
 
 - Faz o breadcrumb e seus estados visuais usarem os tokens de cor do Site Profile.

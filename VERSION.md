@@ -3,15 +3,17 @@
 ## Pacote candidato para atualização BOA
 
 ```text
-0.7.4.0.98
+0.7.4.0.99
 ```
 
 ## Estado da candidata
 
-- Base de atualização: M360 Core `0.7.4.0.97`, identificada no BOA e conferida contra o ZIP local correspondente.
-- Alinha breadcrumb, preloader e menu de Footer à paleta do Site Profile; o `m360_footer_menu` usa a cor secundária como acento padrão.
-- Versão do cabeçalho do plugin e constante `M360_CORE_VERSION` atualizadas para `0.7.4.0.98` para invalidar caches de assets.
-- ZIP candidato e SHA-256 `9B44119AB229CB46BBCAA91C1F6869CE23EEACF887D48D0D7416200CE713EA04` registrados em `releases/v0.7.4.0.98/`.
+- Base: M360 Core `0.7.4.0.98`, instalada e validada pelo usuário no BOA em 2026-12-07.
+- A validação da `.98` encontrou o acento vermelho persistente no bloco TAGs do Footer.
+- A `.99` resolve cores primária/secundária do `m360_tag_cloud` pelo Site Profile e usa a secundária nos detalhes dos chips.
+- A `.99` também preserva as correções de breadcrumb, preloader e `m360_footer_menu` da `.98`.
+- Versão do cabeçalho do plugin e constante `M360_CORE_VERSION` atualizadas para `0.7.4.0.99` para invalidar caches de assets.
+- ZIP candidato e SHA-256 `23A310494D9E92253540245AA42C0A8A921F798ADD78F04A9FCB956F36C9F0C6` registrados em `releases/v0.7.4.0.99/`.
 - A candidata ainda aguarda instalação/validação visual no WordPress BOA; não é uma release homologada.
 
 ## Histórico operacional

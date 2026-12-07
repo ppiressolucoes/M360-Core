@@ -26,11 +26,17 @@ navegação. As telas recebidas em 2026-12-02 mostram o WordPress BOA executando
 revisão de origem desse artefato `.97` não está identificada. A cópia `.96`
 neste workspace é somente a referência canônica anterior.
 
-Pacote candidato para atualizar o BOA: `releases/v0.7.4.0.98/m360-core-v0.7.4.0.98.zip`.
-SHA-256: `9B44119AB229CB46BBCAA91C1F6869CE23EEACF887D48D0D7416200CE713EA04`.
-O pacote foi gerado a partir da base `.97` existente, com as seis alterações de
-paleta registradas neste handoff e os identificadores do plugin em `.98`. Ele
-aguarda instalação e validação visual no WordPress BOA.
+O pacote `0.7.4.0.98` foi gerado para atualização do BOA em
+`releases/v0.7.4.0.98/m360-core-v0.7.4.0.98.zip` (SHA-256
+`9B44119AB229CB46BBCAA91C1F6869CE23EEACF887D48D0D7416200CE713EA04`). Em
+2026-12-07, o usuário confirmou validação da `.98` e reportou que os acentos
+do bloco TAGs do Footer (`m360_tag_cloud`) ainda aparecem vermelhos.
+
+Nova candidata `.99`:
+`releases/v0.7.4.0.99/m360-core-v0.7.4.0.99.zip` (SHA-256
+`23A310494D9E92253540245AA42C0A8A921F798ADD78F04A9FCB956F36C9F0C6`). Ela
+preserva as correções da `.98` e inclui o uso da cor secundária nos detalhes
+do `m360_tag_cloud`; aguarda instalação/validação visual.
 
 ## Estado observado no WordPress BOA — 2026-12-02
 
@@ -248,7 +254,14 @@ para sublinhado/hover, sem ler a paleta do Site Profile. A correção local agor
 busca primária/secundária no perfil e usa a cor secundária como acento padrão
 do componente; atributos explícitos de cor no shortcode continuam podendo
 substituir os defaults. A correção está incluída no pacote candidato
-`0.7.4.0.98`; falta instalar/validar no BOA e limpar os caches.
+`0.7.4.0.98`; validada pelo usuário junto com a instalação da `.98`.
+
+**Atualização TAGs do Footer — 2026-12-07:** a captura da `.98` mostra que
+`m360_tag_cloud` ainda tinha defaults fixos `primary=#d71920` e
+`secondary=#b81218`; o CSS do modo escuro também substituía as bordas por
+branco e não usava a cor secundária do Site Profile no título nem nos chips.
+A correção candidata `.99` busca as cores do profile quando não há atributos
+explícitos e usa a secundária no contorno, sublinhado e hover/foco dos chips.
 
 ## Objetivo
 
