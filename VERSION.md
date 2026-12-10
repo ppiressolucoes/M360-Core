@@ -1,12 +1,22 @@
 # M360 Core Version Manifest
 
-## Candidata consolidada
+## Pacote candidato para atualização BOA
 
 ```text
-0.7.4.0.96
+0.7.4.0.99
 ```
 
-## Estado operacional
+## Estado da candidata
+
+- Base: M360 Core `0.7.4.0.98`, instalada e validada pelo usuário no BOA em 2026-12-07.
+- A validação da `.98` encontrou o acento vermelho persistente no bloco TAGs do Footer.
+- A `.99` resolve cores primária/secundária do `m360_tag_cloud` pelo Site Profile e usa a secundária nos detalhes dos chips.
+- A `.99` também preserva as correções de breadcrumb, preloader e `m360_footer_menu` da `.98`.
+- Versão do cabeçalho do plugin e constante `M360_CORE_VERSION` atualizadas para `0.7.4.0.99` para invalidar caches de assets.
+- ZIP candidato e SHA-256 `23A310494D9E92253540245AA42C0A8A921F798ADD78F04A9FCB956F36C9F0C6` registrados em `releases/v0.7.4.0.99/`.
+- A candidata ainda aguarda instalação/validação visual no WordPress BOA; não é uma release homologada.
+
+## Histórico operacional
 
 - Versão 0.7.4.0.96 aplicada e homologada no PEL e no Mengão 360, conforme informado pelo usuário.
 - O shortcode `[m360_post_info]` apresenta palavras e tempo estimado; `date_format` controla a data apenas no componente.
