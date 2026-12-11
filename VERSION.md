@@ -3,14 +3,16 @@
 ## Candidata consolidada
 
 ```text
-0.7.4.0.96
+0.7.4.0.100
 ```
 
 ## Estado operacional
 
-- Versão 0.7.4.0.96 aplicada e homologada no PEL e no Mengão 360, conforme informado pelo usuário.
+- Equalização de versão: o PEL havia sido reportado em v0.7.4.0.97; o pacote v0.7.4.0.99 foi fornecido como a versão mais recente em uso em outros ambientes e serve de base para a candidata v0.7.4.0.100.
+- Em 11/12/2026, o usuário informou que a anomalia de Últimas Notícias foi resolvida em produção no PEL. A captura confirma notícias distintas com imagem, categoria, título e data corretos; ela não exibe a versão instalada.
+- A v0.7.4.0.96 consta em registro anterior como aplicada e homologada nos ambientes; a anotação é histórica.
 - O shortcode `[m360_post_info]` apresenta palavras e tempo estimado; `date_format` controla a data apenas no componente.
-- Candidata consolidada: `v0.7.4.0.94 — navegação sticky opaca no Elementor`; validação visual aceita no Mengão 360.
+- Histórico: `v0.7.4.0.94 — navegação sticky opaca no Elementor`, com validação visual aceita no Mengão 360.
 - Baseline do pacote: M360 Core `v0.7.4.0.91`, homologado pelo usuário no PEL; a 0.94 consolida também os ajustes de navegação aprovados no Mengão 360.
 - Registro do aceite: correção visual da navegação sticky 0.94 aprovada; a atualização de produção não está registrada nesta consolidação.
 - Dashboard unificado homologado, com funcionalidades internas acessíveis e um único item M360 no menu administrativo.
