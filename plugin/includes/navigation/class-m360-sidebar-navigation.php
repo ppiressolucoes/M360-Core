@@ -72,7 +72,11 @@ final class M360_Sidebar_Navigation
 
     public static function tags_shortcode(array $atts = []): string
     {
-        $atts = shortcode_atts(['limit' => 24, 'title' => '', 'show_counts' => 'false', 'primary' => '#d71920', 'secondary' => '#b81218', 'min_size' => 13, 'max_size' => 19, 'surface' => 'light', 'order' => 'mixed'], $atts, 'm360_tag_cloud');
+        $site_profile = M360_Site_Profile::get();
+        $appearance = (array) ($site_profile['appearance'] ?? []);
+        $profile_primary = self::color((string) ($appearance['primary_color'] ?? ''), '#d71920');
+        $profile_secondary = self::color((string) ($appearance['secondary_color'] ?? ''), '#111111');
+        $atts = shortcode_atts(['limit' => 24, 'title' => '', 'show_counts' => 'false', 'primary' => '', 'secondary' => '', 'min_size' => 13, 'max_size' => 19, 'surface' => 'light', 'order' => 'mixed'], $atts, 'm360_tag_cloud');
         $limit = max(1, min(80, absint($atts['limit'])));
         $min_size = max(11, min(32, (int) $atts['min_size']));
         $max_size = max($min_size, min(40, (int) $atts['max_size']));
@@ -93,12 +97,18 @@ final class M360_Sidebar_Navigation
             $items .= '<li><a href="' . esc_url($url) . '" style="font-size:' . esc_attr($size . 'px') . '">' . esc_html($label) . '</a></li>';
         }
         if ($items === '') { return ''; }
+        $primary = self::color((string) $atts['primary'], $profile_primary);
+        $secondary = self::color((string) $atts['secondary'], $profile_secondary);
+        // Keep explicit legacy colors working; otherwise use the portal's
+        // secondary profile color for the tag-cloud accent.
+        $accent = self::color((string) ($atts['secondary'] ?: $atts['primary']), $profile_secondary);
         $block_atts = [
             'limit' => $limit,
             'title' => sanitize_text_field((string) $atts['title']),
             'show_counts' => $show_counts,
-            'primary' => self::color((string) $atts['primary'], '#d71920'),
-            'secondary' => self::color((string) $atts['secondary'], '#b81218'),
+            'primary' => $primary,
+            'secondary' => $secondary,
+            'accent' => $accent,
             'surface' => strtolower((string) $atts['surface']) === 'dark' ? 'dark' : 'light',
         ];
         return self::block('tags', $block_atts['title'] ?: (self::is_en() ? 'Tags' : 'Tags'), $items, $block_atts);
@@ -148,7 +158,9 @@ final class M360_Sidebar_Navigation
     {
         self::enqueue_assets();
         $surface = ($atts['surface'] ?? 'light') === 'dark' ? ' m360-sidebar-navigation--surface-dark' : '';
-        return '<aside class="m360-sidebar-navigation m360-sidebar-navigation--' . esc_attr($type) . $surface . '" style="--m360-sidebar-primary:' . esc_attr($atts['primary']) . ';--m360-sidebar-secondary:' . esc_attr($atts['secondary']) . '">'
+        $style = '--m360-sidebar-primary:' . esc_attr($atts['primary']) . ';--m360-sidebar-secondary:' . esc_attr($atts['secondary']);
+        if (isset($atts['accent'])) { $style .= ';--m360-sidebar-accent:' . esc_attr($atts['accent']); }
+        return '<aside class="m360-sidebar-navigation m360-sidebar-navigation--' . esc_attr($type) . $surface . '" style="' . $style . '">'
             . '<section class="m360-sidebar-navigation__section m360-sidebar-navigation__section--' . esc_attr($type) . '"><h2>' . esc_html($title) . '</h2><ul>' . $items . '</ul></section>'
             . '</aside>';
     }

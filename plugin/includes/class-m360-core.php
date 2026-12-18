@@ -193,16 +193,16 @@ final class M360_Core_Runtime_034
     public function register_assets(): void
     {
         wp_register_style('m360-core-foundation', M360_CORE_URL . 'assets/css/m360-core.css', [], M360_CORE_VERSION);
-        wp_register_style('m360-core-ui-polish', M360_CORE_URL . 'assets/css/m360-ui-polish.css', ['m360-core-foundation'], M360_CORE_VERSION);
+        wp_register_style('m360-core-ui-polish', M360_CORE_URL . 'assets/css/m360-ui-polish.css', ['m360-core-foundation', 'm360-core-site-profile-palette'], M360_CORE_VERSION);
         wp_register_style('m360-core-ui-components', M360_CORE_URL . 'assets/css/m360-ui-components.css', ['m360-core-foundation'], M360_CORE_VERSION);
-        wp_register_style('m360-core-navigation-components', M360_CORE_URL . 'assets/css/m360-navigation-components.css', ['m360-core-foundation', 'm360-core-ui-components'], M360_CORE_VERSION);
+        wp_register_style('m360-core-navigation-components', M360_CORE_URL . 'assets/css/m360-navigation-components.css', ['m360-core-foundation', 'm360-core-ui-components', 'm360-core-site-profile-palette'], M360_CORE_VERSION);
         wp_register_script('m360-core-navigation', M360_CORE_URL . 'assets/js/m360-navigation.js', [], M360_CORE_VERSION, true);
         wp_register_style('m360-core-sticky-header', M360_CORE_URL . 'assets/css/m360-sticky-header.css', [], M360_CORE_VERSION);
         wp_register_style('m360-core-back-to-top', M360_CORE_URL . 'assets/css/m360-back-to-top.css', [], M360_CORE_VERSION);
         wp_register_script('m360-core-back-to-top', M360_CORE_URL . 'assets/js/m360-back-to-top.js', [], M360_CORE_VERSION, true);
         wp_register_style('m360-core-language-switcher', M360_CORE_URL . 'assets/css/m360-language-switcher.css', ['m360-core-foundation'], M360_CORE_VERSION);
         wp_register_script('m360-core-language-switcher', M360_CORE_URL . 'assets/js/m360-language-switcher.js', [], M360_CORE_VERSION, true);
-        wp_register_style('m360-core-preloader', M360_CORE_URL . 'assets/css/m360-preloader.css', [], M360_CORE_VERSION);
+        wp_register_style('m360-core-preloader', M360_CORE_URL . 'assets/css/m360-preloader.css', ['m360-core-site-profile-palette'], M360_CORE_VERSION);
         wp_register_script('m360-core-preloader', M360_CORE_URL . 'assets/js/m360-preloader.js', [], M360_CORE_VERSION, true);
         wp_register_style('m360-core-post-info', M360_CORE_URL . 'assets/css/m360-post-info.css', ['m360-core-foundation'], M360_CORE_VERSION);
         wp_register_style('m360-core-latest-news', M360_CORE_URL . 'assets/css/m360-latest-news.css', ['m360-core-ui-components'], M360_CORE_VERSION);

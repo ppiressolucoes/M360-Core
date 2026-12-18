@@ -41,7 +41,7 @@ html.m360-preloader-active body {
     display: block;
     width: 10px;
     height: 10px;
-    background: #e31b23;
+    background: var(--m360-primary, #d71920);
     border-radius: 50%;
     animation: m360-preloader-pulse .9s ease-in-out infinite alternate;
 }

@@ -105,11 +105,11 @@ final class M360_Latest_News_Component
         if ($query->have_posts()) {
             echo '<div class="m360-latest-news__items">';
             $index = 0;
-            while ($query->have_posts()) {
-                $query->the_post();
+            foreach ($query->posts as $post) {
+                if (!$post instanceof WP_Post) { continue; }
                 $index++;
-                $last_post = get_post();
-                echo self::render_item($index, $show_image, $show_category, $show_date, $layout, $is_en);
+                $last_post = $post;
+                echo self::render_item($post, $index, $show_image, $show_category, $show_date, $layout, $is_en);
                 if ($show_ads) { echo M360_Ads_Archive_Engine::after_item('latest-news', $index); }
             }
             echo '</div>';
@@ -309,22 +309,25 @@ final class M360_Latest_News_Component
         return self::$archive_url_cache[$cache_key] = $url !== '' ? esc_url_raw($url) : '';
     }
 
-    private static function render_item(int $index, bool $show_image, bool $show_category, bool $show_date, string $layout, bool $is_en): string
+    private static function render_item(WP_Post $post, int $index, bool $show_image, bool $show_category, bool $show_date, string $layout, bool $is_en): string
     {
+        $post_id = (int) $post->ID;
+        $permalink = get_permalink($post);
+        $title = get_the_title($post);
         $classes = 'm360-latest-news__item' . ($index === 1 ? ' is-featured' : '');
-        $category = self::primary_category((int) get_the_ID());
+        $category = self::primary_category($post_id);
         ob_start();
         echo '<article class="' . esc_attr($classes) . '">';
-        if ($show_image && has_post_thumbnail()) {
+        if ($show_image && has_post_thumbnail($post_id)) {
             $image_size = ($layout === 'sidebar' || $index > 1) ? 'thumbnail' : 'medium_large';
-            echo '<a class="m360-latest-news__thumb" href="' . esc_url(get_permalink()) . '">';
-            the_post_thumbnail($image_size, ['loading' => 'lazy']);
+            echo '<a class="m360-latest-news__thumb" href="' . esc_url($permalink) . '">';
+            echo get_the_post_thumbnail($post_id, $image_size, ['loading' => 'lazy']);
             echo '</a>';
         }
         echo '<div class="m360-latest-news__body">';
         if ($show_category && $category instanceof WP_Term) { echo '<a class="m360-latest-news__category" href="' . esc_url(get_category_link($category)) . '">' . esc_html($category->name) . '</a>'; }
-        echo '<h3 class="m360-latest-news__title"><a href="' . esc_url(get_permalink()) . '">' . esc_html(get_the_title()) . '</a></h3>';
-        if ($show_date) { echo '<time class="m360-latest-news__date" datetime="' . esc_attr(get_the_date('c')) . '">' . esc_html(human_time_diff(get_the_time('U'), current_time('timestamp')) . ' ' . ($is_en ? 'ago' : 'atrás')) . '</time>'; }
+        echo '<h3 class="m360-latest-news__title"><a href="' . esc_url($permalink) . '">' . esc_html($title) . '</a></h3>';
+        if ($show_date) { echo '<time class="m360-latest-news__date" datetime="' . esc_attr(get_the_date('c', $post)) . '">' . esc_html(human_time_diff(get_the_time('U', $post), current_time('timestamp')) . ' ' . ($is_en ? 'ago' : 'atrás')) . '</time>'; }
         echo '</div></article>';
         return (string) ob_get_clean();
     }

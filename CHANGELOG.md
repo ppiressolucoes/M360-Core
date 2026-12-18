@@ -1,3 +1,16 @@
+## [v0.7.4.0.101] — Seletor flutuante Polylang
+
+- Restringe o botão flutuante de idioma às páginas e posts singulares com tradução correspondente publicada no outro idioma.
+- Remove o fallback para a página inicial do outro idioma do botão flutuante e do shortcode `[m360_language_switcher]`.
+- Mantém o controle de idioma da navegação do cabeçalho com o comportamento anterior.
+
+## [v0.7.4.0.100] — Correção de Últimas Notícias e equalização
+
+- Consolida como base o pacote v0.7.4.0.99 fornecido para alinhar os ambientes, preservando as evoluções posteriores à v0.7.4.0.96.
+- Isola cada item do componente `[m360_latest_news]` no objeto `WP_Post` retornado pela consulta. Título, permalink, imagem, categoria e data passam a ser resolvidos explicitamente por post, evitando reutilizar o contexto global da página hospedeira.
+- Incrementa `M360_CORE_VERSION` para renovar a chave do cache do componente após a atualização.
+- O usuário confirmou a resolução da anomalia em produção no PEL em 11/12/2026. A captura enviada mostra notícias distintas com imagens, categorias, títulos e datas corretos; a versão instalada não aparece na evidência.
+
 ## [v0.7.4.0.96] — Informações de leitura
 
 - Adiciona contagem de palavras e tempo estimado ao shortcode `[m360_post_info]`, com rótulos em português e inglês.

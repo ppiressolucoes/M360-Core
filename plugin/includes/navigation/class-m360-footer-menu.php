@@ -12,12 +12,16 @@ final class M360_Footer_Menu
 
     public static function shortcode(array $atts = []): string
     {
+        $site_profile = M360_Site_Profile::get();
+        $appearance = (array) ($site_profile['appearance'] ?? []);
+        $profile_primary = self::color((string) ($appearance['primary_color'] ?? ''), '#d71920');
+        $profile_secondary = self::color((string) ($appearance['secondary_color'] ?? ''), '#111111');
         $atts = shortcode_atts([
             'menu' => '',
             'title' => '',
             'surface' => 'dark',
-            'primary' => '#d71920',
-            'secondary' => '#b81218',
+            'primary' => '',
+            'secondary' => '',
             'depth' => 1,
         ], $atts, 'm360_footer_menu');
 
@@ -42,10 +46,13 @@ final class M360_Footer_Menu
         $title = sanitize_text_field((string) $atts['title']);
         if ($title === '') { $title = (string) $menu_object->name; }
         $surface = strtolower((string) $atts['surface']) === 'light' ? 'light' : 'dark';
-        $primary = self::color((string) $atts['primary'], '#d71920');
-        $secondary = self::color((string) $atts['secondary'], '#b81218');
+        $primary = self::color((string) $atts['primary'], $profile_primary);
+        $secondary = self::color((string) $atts['secondary'], $profile_secondary);
+        // Keep the legacy `primary` override working, but use the portal's
+        // secondary color as the default visual accent for footer navigation.
+        $accent = self::color((string) ($atts['secondary'] ?: $atts['primary']), $profile_secondary);
 
-        return '<nav class="m360-footer-menu m360-footer-menu--' . esc_attr($surface) . '" style="--m360-footer-menu-primary:' . esc_attr($primary) . ';--m360-footer-menu-secondary:' . esc_attr($secondary) . '" aria-label="' . esc_attr($title) . '">'
+        return '<nav class="m360-footer-menu m360-footer-menu--' . esc_attr($surface) . '" style="--m360-footer-menu-primary:' . esc_attr($primary) . ';--m360-footer-menu-secondary:' . esc_attr($secondary) . ';--m360-footer-menu-accent:' . esc_attr($accent) . '" aria-label="' . esc_attr($title) . '">'
             . '<h2 class="m360-footer-menu__title">' . esc_html($title) . '</h2>'
             . $items
             . '</nav>';

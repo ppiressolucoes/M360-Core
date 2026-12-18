@@ -22,7 +22,7 @@ final class M360_Language_Switcher
     {
         if (is_admin()) { return; }
 
-        $target = self::target(true);
+        $target = self::floating_target();
         if (wp_style_is('m360-core-language-switcher', 'registered')) {
             wp_enqueue_style('m360-core-language-switcher');
         }
@@ -44,7 +44,7 @@ final class M360_Language_Switcher
 
     public static function render(array $atts = []): string
     {
-        $target = self::target();
+        $target = self::floating_target();
         if (!$target['available']) { return ''; }
 
         return '<div class="m360-floating-lang-toggle" data-m360-language-switcher="shortcode">'
@@ -89,9 +89,15 @@ final class M360_Language_Switcher
         return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 14" role="presentation" focusable="false" aria-hidden="true"><rect width="21" height="14" fill="#009b3a"/><path d="M10.5 1.2L19.7 7l-9.2 5.8L1.3 7z" fill="#ffdf00"/><circle cx="10.5" cy="7" r="3.2" fill="#143d8d"/></svg>';
     }
 
-    private static function target(bool $allow_home_fallback = false): array
+    private static function floating_target(): array
     {
-        $empty = [
+        if (!is_singular()) { return self::empty_target(); }
+        return self::target();
+    }
+
+    private static function empty_target(): array
+    {
+        return [
             'available' => false,
             'url' => '',
             'locale' => '',
@@ -100,6 +106,11 @@ final class M360_Language_Switcher
             'title' => '',
             'aria_label' => '',
         ];
+    }
+
+    private static function target(bool $allow_home_fallback = false): array
+    {
+        $empty = self::empty_target();
 
         if (!function_exists('pll_current_language')) { return $empty; }
 

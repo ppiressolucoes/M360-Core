@@ -1,29 +1,17 @@
 # M360 Core Version Manifest
 
-## Candidata consolidada
+## Candidata para homologação
 
 ```text
-0.7.4.0.96
+0.7.4.0.101
 ```
 
 ## Estado operacional
 
-- Versão 0.7.4.0.96 aplicada e homologada no PEL e no Mengão 360, conforme informado pelo usuário.
-- O shortcode `[m360_post_info]` apresenta palavras e tempo estimado; `date_format` controla a data apenas no componente.
-- Candidata consolidada: `v0.7.4.0.94 — navegação sticky opaca no Elementor`; validação visual aceita no Mengão 360.
-- Baseline do pacote: M360 Core `v0.7.4.0.91`, homologado pelo usuário no PEL; a 0.94 consolida também os ajustes de navegação aprovados no Mengão 360.
-- Registro do aceite: correção visual da navegação sticky 0.94 aprovada; a atualização de produção não está registrada nesta consolidação.
-- Dashboard unificado homologado, com funcionalidades internas acessíveis e um único item M360 no menu administrativo.
-- Content Discovery & SEO homologado com saúde `healthy`, cobertura `100%`, backfill `completed` e ownership `automatic`.
-- Evidência final do backfill: `2.278` publicados, `2.278` cobertos, `0` ausentes, `2.256` gerados e `17` inalterados.
-- `M360 Semantic Relations 0.9.0` desativado no WordPress em 24/07/2026, sem impacto observado; permanece instalado e com tabelas preservadas para rollback durante a janela de observação.
-- O renderer público continua lendo snapshots promovidos; o writer e o backfill ficam pausados pelo circuito de proteção 3 até a hospedagem estabilizar.
-- Arquitetura vigente: `M360 Platform Architecture v2.2`, complementada por `ADR-0008` e `ADR-0009`.
-- Linha homologada atual: `v0.7.x — M360 Publisher Platform`.
-- Novas instalações iniciam em `portable-safe`; upgrades M360 existentes são reconhecidos por múltiplas evidências e preservam `legacy-compatible`.
-- Perfis de runtime já gravados nunca são sobrescritos pelo hotfix.
-- Homologação do upgrade concluída no Mengão 360 com política `legacy-compatible`, origem `preserved-existing-profile` e três módulos `healthy`.
-- Próximo gate planejado: instalação limpa no staging do PEL sem saída pública.
+- Versão atual do PEL informada pelo usuário: `0.7.4.0.100`.
+- Candidata `0.7.4.0.101`: botão flutuante do Polylang condicionado à existência de tradução publicada do post ou página atual; sem fallback para a home do outro idioma.
+- A navegação de idioma do cabeçalho mantém o comportamento anterior.
+- A versão 0.7.4.0.100 e sua correção de Últimas Notícias foram consolidadas em histórico nesta PR.
 
 ## Ambiente alvo
 
