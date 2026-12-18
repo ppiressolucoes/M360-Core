@@ -1,3 +1,9 @@
+## [v0.7.4.0.101] — Seletor flutuante Polylang
+
+- Restringe o botão flutuante de idioma às páginas e posts singulares com tradução correspondente publicada no outro idioma.
+- Remove o fallback para a página inicial do outro idioma do botão flutuante e do shortcode `[m360_language_switcher]`.
+- Mantém o controle de idioma da navegação do cabeçalho com o comportamento anterior.
+
 ## [v0.7.4.0.100] — Correção de Últimas Notícias e equalização
 
 - Consolida como base o pacote v0.7.4.0.99 fornecido para alinhar os ambientes, preservando as evoluções posteriores à v0.7.4.0.96.
